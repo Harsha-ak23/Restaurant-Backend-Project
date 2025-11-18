@@ -7,6 +7,8 @@ import { router as authRouter } from "./routes/authRoutes.js";
 import { router as userRouter } from "./routes/userRoutes.js";
 import { router as restaurantRouter } from "./routes/restaurantRoutes.js";
 import { router as categoryRouter } from "./routes/categoryRoutes.js";
+import { router as foodRouter } from "./routes/foodRoutes.js";
+import { router as orderRouter } from "./routes/orderRoutes.js";
 import { connectDB } from "./config/db.js";
 
 // configuration of dotenv
@@ -29,6 +31,8 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/restaurant", restaurantRouter);
 app.use("/api/v1/category", categoryRouter);
+app.use("/api/v1/food", foodRouter);
+app.use("/api/v1/order", orderRouter);
 
 app.get("/", (req, res) => {
   res.status(200).send("<h1>Welcome to my Online Restaurant Application</h1>");

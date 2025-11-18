@@ -1,0 +1,19 @@
+import User from "../models/userModel.js";
+
+export const adminMiddleware = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.body.id);
+    if (user.usertype !== "admin") {
+      return res
+        .status(401)
+        .json({ success: false, message: "Only Admin Access" });
+    } else {
+      next();
+    }
+  } catch (error) {
+    console.error("Error in Admin Middleware : ", error.message);
+    res
+      .status(500)
+      .json({ success: false, message: "Un-authorised Access", error });
+  }
+};
